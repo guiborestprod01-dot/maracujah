@@ -98,4 +98,8 @@ footer{background:var(--y);padding:44px 0;font-size:16px}footer p{max-width:760p
 <p>Em sofrimento intenso, ligue para o CVV no <a href="tel:188">188</a> (gratuito, 24 horas) ou acesse <a href="https://cvv.org.br">cvv.org.br</a>.</p>
 <p>Dúvidas? Fale com a gente no Instagram: <a href="https://www.instagram.com/maracujahplanner/">@maracujahplanner</a></p>
 </div></footer>
+<script>
+// De qual anúncio a visita veio: leva a marca do link até a página da Kiwify. Não envia nada para as redes.
+try{const q=new URLSearchParams(location.search),m=new URLSearchParams();for(const k of["utm_source","utm_medium","utm_campaign","utm_content"]){const v=q.get(k);if(v&&/^[\w-]{1,60}$/.test(v))m.set(k,v)}if(m.toString())sessionStorage.setItem("mj-origem",m.toString());const o=sessionStorage.getItem("mj-origem");if(o)document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(a=>{const u=new URL(a.href);new URLSearchParams(o).forEach((v,k)=>u.searchParams.set(k,v));a.href=u})}catch{}
+</script>
 </body></html>
