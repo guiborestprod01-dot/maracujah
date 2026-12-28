@@ -95,12 +95,17 @@ footer{background:var(--l);padding:40px 0;font-size:16px}footer p{margin-bottom:
 <footer><div class="w">
 <p>Ferramenta de organização pessoal. Não substitui avaliação, diagnóstico nem tratamento com profissionais de saúde.</p>
 <p>Em sofrimento intenso, ligue para o CVV no <a href="tel:188">188</a> (gratuito, 24 horas) ou acesse <a href="https://cvv.org.br">cvv.org.br</a>.</p>
+<p>Contamos as visitas e os cliques desta página só em números, sem cookies e sem saber quem você é.</p>
 <p>Dúvidas? Fale com a gente no Instagram: <a href="https://www.instagram.com/maracujahplanner/">@maracujahplanner</a></p>
 </div></footer>
 <div class="fixo"><a class="b" href="https://pay.kiwify.com.br/KNTeuvb">Quero o Maracujah por R$&nbsp;47</a></div>
 <script>
 // De qual anúncio a visita veio: leva a marca do link até a página da Kiwify. Não envia nada para as redes.
 try{const q=new URLSearchParams(location.search),m=new URLSearchParams();for(const k of["utm_source","utm_medium","utm_campaign","utm_content"]){const v=q.get(k);if(v&&/^[\w-]{1,60}$/.test(v))m.set(k,v)}if(m.toString())sessionStorage.setItem("mj-origem",m.toString());const o=sessionStorage.getItem("mj-origem");if(o)document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(a=>{const u=new URL(a.href);new URLSearchParams(o).forEach((v,k)=>u.searchParams.set(k,v));a.href=u})}catch{}
+</script>
+<script>
+// Contador: soma 1 visita e 1 clique por aba aberta. Sem cookie e sem nada que identifique a pessoa.
+try{if(location.hostname==="maracujah.com.br"&&!navigator.webdriver){const o=new URLSearchParams(sessionStorage.getItem("mj-origem")||"").get("utm_content"),origem=["curto","imagem"].includes(o)?o:"outro",conta=que=>{if(sessionStorage.getItem("mj-"+que))return;sessionStorage.setItem("mj-"+que,1);fetch("https://maracujah.guiborestprod01.workers.dev/contar",{method:"POST",body:JSON.stringify({que,origem}),keepalive:true}).catch(()=>{})};conta("visita");document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(a=>a.addEventListener("click",()=>conta("clique")))}}catch{}
 </script>
 <script>
 // Botão fixo no celular: aparece depois do começo e some quando a caixa de compra está na tela.
