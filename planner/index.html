@@ -99,12 +99,25 @@ footer{background:var(--l);padding:40px 0;font-size:16px}footer p{margin-bottom:
 <footer><div class="w">
 <p>Ferramenta de organização pessoal. Não substitui avaliação, diagnóstico nem tratamento com profissionais de saúde.</p>
 <p>Em sofrimento intenso, ligue para o CVV no <a href="tel:188">188</a> (gratuito, 24 horas) ou acesse <a href="https://cvv.org.br">cvv.org.br</a>.</p>
-<p>Contamos as visitas e o que é visto e tocado nesta página só em números, sem cookies e sem saber quem você é.</p>
+<p>Contamos as visitas e o que é tocado nesta página em números. Também usamos o Pixel da Meta, com cookies, para saber se os nossos anúncios trazem visitas e compras. Não enviamos nada do que você escreve no app. <a href="#" id="sempixel">Não quero ser medido pela Meta</a></p>
 <p>Dúvidas? Fale com a gente no Instagram: <a href="https://www.instagram.com/maracujahplanner/">@maracujahplanner</a></p>
 </div></footer>
 <div class="fixo"><a class="b" href="https://pay.kiwify.com.br/KNTeuvb">Quero o Maracujah por R$&nbsp;47</a></div>
 <script>
-// De qual anúncio a visita veio: leva a marca do link até a página da Kiwify. Não envia nada para as redes.
+// Pixel da Meta: só visita e início de compra. Coleta automática desligada, para não enviar textos da página.
+(()=>{const nao=()=>{try{return localStorage.getItem("mj-sem-meta")==="1"}catch{return false}},l=document.getElementById("sempixel");
+const feito=()=>{l.replaceWith("Pronto: a Meta não mede mais as suas visitas neste aparelho.")};
+if(nao())feito();
+l.addEventListener("click",e=>{e.preventDefault();try{localStorage.setItem("mj-sem-meta","1")}catch{}if(window.fbq)fbq("consent","revoke");feito()});
+if(nao()||location.hostname!=="maracujah.com.br"||navigator.webdriver)return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("set","autoConfig",false,"1852183192749321");
+fbq("init","1852183192749321");
+fbq("track","PageView");
+document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(a=>a.addEventListener("click",()=>fbq("track","InitiateCheckout",{value:47,currency:"BRL"})))})();
+</script>
+<script>
+// De qual anúncio a visita veio: leva a marca do link até a página da Kiwify. 
 try{const q=new URLSearchParams(location.search),m=new URLSearchParams();for(const k of["utm_source","utm_medium","utm_campaign","utm_content"]){const v=q.get(k);if(v&&/^[\w-]{1,60}$/.test(v))m.set(k,v)}if(m.toString())sessionStorage.setItem("mj-origem",m.toString());const o=sessionStorage.getItem("mj-origem");if(o)document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(a=>{const u=new URL(a.href);new URLSearchParams(o).forEach((v,k)=>u.searchParams.set(k,v));a.href=u})}catch{}
 </script>
 <script>
